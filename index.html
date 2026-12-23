@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="From Gaussian logs to a traceable orbital table. Read and compare DFT results in Arabic or English on your device.">
+<title>Daftar DFT · Gaussian log reader</title>
+<style>
+:root{--paper:#f6f7fb;--ink:#161c3d;--slate:#576280;--line:#dfe3ef;--blue:#4542d6;--light:#edecff;--mint:#b2f6df;--mono:ui-monospace,Consolas,monospace;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,a,summary{cursor:pointer}button,a{font:inherit;color:inherit}button{border:none}a{color:var(--blue);text-underline-offset:4px}button,.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:9px;font-weight:600;background:white;border:1px solid var(--line);font-size:.91rem;white-space:nowrap;transition:background .15s,color .15s}
+button:hover,.button:hover{color:var(--blue);background:#f3f3ff}button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f29a39;outline-offset:3px}svg{flex:none;vertical-align:middle}button svg{width:18px;height:18px}.plain{border-color:transparent;background:transparent}.primary{background:var(--blue);color:white;border-color:transparent}.primary:hover{background:#3531b1;color:white}header{background:white;border-bottom:1px solid var(--line)}.wrap{width:min(1180px,93%);margin:auto}.bar,.between,.cluster,.brand{display:flex;align-items:center;gap:12px}.bar,.between{justify-content:space-between}.bar{height:74px}.brand{direction:ltr;font-size:1.34rem;font-weight:750;letter-spacing:-.7px}.brand b{color:var(--blue);font-weight:650}.brand svg{width:40px;height:40px}main{padding-block:30px}.intro{display:grid;grid-template-columns:1.1fr 1fr;border-radius:20px;background:#171d45;color:white;position:relative;isolation:isolate;overflow:hidden;padding:36px 40px;gap:48px;align-items:center}.eyebrow{display:flex;align-items:center;gap:7px;color:var(--mint);font-size:.86rem;font-weight:600}.art{position:absolute;z-index:-1;left:25%;top:-22%;width:55%;height:165%;pointer-events:none;opacity:.38}
+[dir=rtl] .art{left:21%;transform:scaleX(-1)}
+h1{font-size:clamp(2rem,3.1vw,2.95rem);line-height:1.11;letter-spacing:-1.8px;margin:15px 0 13px}h1 span{color:var(--mint)}.intro p{max-width:450px;color:#d4d9f3}.drop{text-align:center;padding:25px 14px;background:#282f5bde;border:1.5px dashed #8f9adc;border-radius:14px;transition:.15s}.drop.over{background:#343e7f;border-color:white}.drop b,.drop small{display:block}.drop b{font-size:1.1rem}.drop small{color:#d3d9f3;margin:4px 0 16px;font-size:.88rem}.drop button{background:var(--mint);border:0;color:#142b37;padding:11px 23px}.drop button:hover{background:white}.fileIcon{width:34px;height:34px;color:var(--mint);margin-bottom:8px}.workhead{padding:28px 0 16px;flex-wrap:wrap}.cluster{gap:10px;flex-wrap:wrap}h2{font-size:1.45rem;letter-spacing:-.65px}h3{font-size:1.05rem}.tag{padding:4px 9px;color:#5442a3;background:#edeaff;border-radius:6px;font-size:.82rem;font-weight:600}.info{font-size:.9rem;color:var(--slate);line-height:1.6}.panel{border-radius:15px;background:white;border:1px solid var(--line);box-shadow:0 3px 6px #171d4504;overflow:hidden}
+.filters{padding:13px 18px;flex-wrap:wrap}.tabs{gap:5px}.tabs button{padding:6px 12px;font-size:.875rem;color:var(--slate);border-color:transparent}.tabs .on{background:var(--light);color:var(--blue)}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:start;font-size:.9rem;white-space:nowrap}th,td{padding:15px 16px;text-align:start;border-top:1px solid var(--line)}th{font-size:.86rem;color:var(--slate);background:#f9faff;font-weight:600}td.n{direction:ltr;font: .91rem var(--mono);text-align:left}th.n{direction:ltr;text-align:left}td small{display:block;color:var(--slate);font-size:.82rem}tr.selected{background:#f7f7ff}td:first-child{min-width:155px}.pick{color:var(--blue);padding:0;background:transparent;border:0;font-size:.92rem;text-align:start}.pick bdi{max-width:230px;overflow:hidden;text-overflow:ellipsis}.pick:hover{background:none;text-decoration:underline}
+.flag{display:inline-flex;align-items:center;gap:6px;font-size:.83rem;line-height:1.55;padding:3px 9px;border-radius:6px;background:#e2f7f0;color:#146351;font-weight:550}.warn{background:#fff1d8;color:#914d08}.fail{background:#ffe7ea;color:#a01d41}.gap{display:flex;gap:10px;align-items:center;direction:ltr}.track{background:#ebeafa;height:6px;border-radius:10px;width:72px;overflow:hidden}.track i{height:100%;display:block;background:#635feb;border-radius:inherit}.footnote{padding:12px 18px;border-top:1px solid var(--line);font-size:.85rem;color:var(--slate)}#notice:not(:empty){margin-top:13px;color:#873816;background:#fff0df;padding:12px;border-radius:10px;overflow-wrap:anywhere}
+#details{margin-top:16px;padding:20px 23px}#details h3{overflow-wrap:anywhere}#details .between{flex-wrap:wrap}#facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(188px,100%),1fr));gap:12px 20px;margin-top:15px}#facts article{padding-inline-start:13px;border-inline-start:2px solid #d7d6fc}#facts strong{display:block;direction:ltr;font:600 1rem/1.7 var(--mono);text-align:left}[dir=rtl] #facts strong{text-align:right}#facts small{display:block;font-size:.8rem;color:var(--slate)}.attention{color:#944a0a;margin-top:10px;font-size:.94rem}footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:24px 0 32px;color:var(--slate);font-size:.9rem}footer a{text-decoration:none;font-weight:550}dialog{border:1px solid var(--line);padding:26px;max-width:min(92%,560px);color:var(--ink);border-radius:15px}dialog p{margin:13px 0;color:var(--slate)}dialog::backdrop{background:#12173780}.empty{padding:32px 18px;text-align:center}
+[hidden]{display:none!important}[lang=ar]{font-family:Tahoma,"Noto Sans Arabic",system-ui,sans-serif;line-height:1.7}[lang=ar] h1,[lang=ar] h2{letter-spacing:0;line-height:1.4}
+@media(max-width:920px){.intro{padding:26px;gap:20px}.track{display:none}th,td{padding:13px 11px}.wrap{width:94%}}@media(max-width:720px){.intro{grid-template-columns:1fr;padding:23px;gap:22px}.art{inset:0;width:100%;height:80%}main{padding-block:16px}.wrap{width:92%}.bar{height:65px}.brand{gap:6px;font-size:1.14rem}.brand svg{width:31px}.bar button{padding:7px 9px}.bar .cluster{gap:1px}h1{font-size:2rem}.intro p{font-size:.95rem}.drop{padding:15px}.fileIcon{display:none}.workhead{padding:20px 0 13px}.filters{padding:10px 13px;gap:5px}.tabs button{padding:5px 9px}.cluster{gap:7px}button{padding:9px 12px}.panel table,.panel tbody,.panel tr{display:block}thead{display:none}tr{display:grid!important;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:14px;gap:7px}td{display:block;border:0;padding:0;min-width:0!important}td[data-label]:before{content:attr(data-label);display:block;font: .82rem/1.7 system-ui,sans-serif;color:var(--slate)}td.n{font-size:.84rem;overflow-wrap:anywhere;white-space:normal}td:nth-child(2){text-align:end}.pick bdi{max-width:42vw}.track{width:35px;display:block}.gap{gap:5px}.footnote{padding:12px}#details{padding:16px}#facts{grid-template-columns:repeat(2,minmax(0,1fr))}#facts strong{font-size:.84rem;overflow-wrap:anywhere}footer{padding-top:10px}.flag{font-size:.78rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#4946d8"/><g stroke="white" stroke-width="1.65" transform="translate(22 22)"><ellipse rx="16" ry="6.4" transform="rotate(45)"/><ellipse rx="16" ry="6.4" transform="rotate(-45)"/></g><circle cx="22" cy="22" r="3.6" fill="#aeffe0"/></svg><span>Daftar <b>DFT</b></span></div>
+<div class="cluster"><button id="guide" class="plain"></button><button id="lang"></button></div></div></header>
+<main class="wrap">
+<section class="intro">
+<svg class="art" viewBox="0 0 430 330" aria-hidden="true"><g id="rings" fill="none" stroke="#8f84ff" stroke-width=".8"></g></svg>
+<div><div class="eyebrow"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span id="local"></span></div>
+<h1><bdi id="headline"></bdi><br><span id="headline2"></span></h1><p id="summary"></p></div>
+<div class="drop" id="drop"><svg aria-hidden="true" class="fileIcon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 4h14l7 7v17H5zM19 4v7h7M11 17h9m-9 5h6"/></svg>
+<b id="dropLabel"></b><small dir="ltr">.log &nbsp; · &nbsp; .out &nbsp; · &nbsp; .txt &nbsp; | &nbsp; 40 MiB / file</small>
+<input hidden type="file" multiple id="files" accept=".log,.out,.txt"><button id="browse"></button></div>
+</section>
+<p role="status" id="notice"></p>
+<section aria-labelledby="title">
+<div class="between workhead"><div class="cluster"><h2 id="title"></h2><span id="sample" class="tag"></span></div>
+<div id="actions" class="cluster"><button id="clear" class="plain"></button><button id="example"></button><button id="json">JSON</button><button id="csv" class="primary"></button></div></div>
+<div class="panel">
+<div class="between filters"><div class="cluster tabs"><button id="all"></button><button id="review"></button></div><div class="info" id="counts" aria-live="polite"></div></div>
+<div class="scroll"><table><thead><tr><th id="job"></th><th id="status"></th><th class="n">SCF (Eₕ)</th><th class="n">G (Eₕ)</th><th class="n">α gap (eV)</th><th class="n">β gap (eV)</th></tr></thead><tbody id="rows"></tbody></table></div><p class="empty" id="empty" hidden></p><div class="footnote" id="hint"></div>
+</div>
+<div id="details" class="panel" hidden><div class="between"><h3 id="selected"></h3><span class="info" id="source"></span></div><p class="attention" id="warnings"></p><div id="facts"></div></div>
+</section>
+</main>
+<footer class="wrap"><span dir="ltr">Daftar DFT 1.0.0 · MIT · CODATA 2022</span><div class="cluster"><a id="repo" href="https://github.com/cs3le/daftar-dft" rel="noopener" target="_blank">GitHub</a><span>·</span><a id="examples" download="daftar-example.log"></a></div></footer>
+<dialog id="dialog"><div class="between"><h2 id="helpTitle"></h2><button id="close"></button></div><div id="instructions"></div></dialog>
+<script src="daftar.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const element=(tag,text,cls='')=>{
+  const child=document.createElement(tag); child.className=cls;
+  if(text!=null) child.textContent=text;
+  return child;
+};
+for(let i=0;i<32;i++){
+  const el=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+  for(const [key,val] of Object.entries({cx:203,cy:165,rx:38+i*2.5,ry:167-i*1.75,transform:'rotate('+(i*3.8-56)+' 203 165)'})) el.setAttribute(key,val);
+  $('rings').append(el);
+}
+const synthetic = [
+  ['sheet.log','SCF Done: E(RB3LYP) = -381.004291 A.U.\nAlpha occ. eigenvalues -- -0.314 -0.207\nAlpha virt. eigenvalues -- -0.078 0.064\nFrequencies -- 20.0 80.2 111.0\nTemperature 298.15 Kelvin.\nSum of electronic and thermal Free Energies= -380.921712\nNormal termination of Gaussian 16'],
+  ['radical.out','SCF Done: E(UB3LYP) = -388.215987 A.U.\nAlpha occ. eigenvalues -- -0.175\nAlpha virt. eigenvalues -- -0.090\nBeta occ. eigenvalues -- -0.223\nBeta virt. eigenvalues -- -0.063\nFrequencies -- -24.0 30.0 100.0\nTemperature 298.15 Kelvin.\nSum of electronic and thermal Free Energies= -388.172093\nNormal termination of Gaussian 16'],
+  ['edge.log','SCF Done: E(RB3LYP) = -396.092703 A.U.\nAlpha occ. eigenvalues -- -0.260\nAlpha virt. eigenvalues -- -0.119\nError termination via Lnk1e']
+];
+$('examples').href=URL.createObjectURL(new Blob(['Synthetic examples for Daftar DFT\n'+synthetic.map(x=>x[1]).join('\n--Link1--\n')],{type:'text/plain'}));
+let ar=navigator.language.startsWith('ar'), data=[], sample=false, onlyReview=false, selection=null, reading=false;
+const say=(en,arabic)=>ar?arabic:en;
+const warnings={
+  negative:['Negative frequencies present. Inspect the modes.','ظهرت ترددات سالبة. راجع أنماط الاهتزاز.'],
+  noSCF:['No readable SCF energy.','لا توجد طاقة SCF قابلة للقراءة.'],
+  incomplete:['Missing termination marker. Treat values as provisional.','علامة انتهاء الحساب مفقودة. القيم أولية.'],
+  error:['Gaussian reported an error. Values are provisional.','توقف الحساب بخطأ. القيم أولية.'],
+  orbitals:['Incomplete orbital block.','بيانات المدارات غير مكتملة.'],
+  inverted:['Negative gap. Check the orbital ordering.','الفجوة سالبة. راجع ترتيب المدارات.'],
+  modes:['Some frequency values could not be read.','تعذّرت قراءة بعض الترددات.'],
+  thermal:['Unreadable free energy.','تعذّرت قراءة طاقة غيبس.']
+};
+function labels(){
+  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+  const texts={
+    local:['Files stay on your device','تبقى الملفات على جهازك'],
+    headline:['Gaussian logs,','ملفات Gaussian'],
+    headline2:['side by side.','في جدول واحد'],
+    summary:['Compare SCF energies, Gibbs free energies and orbital gaps. Trace each value back to its source line.','قارن طاقات SCF وطاقات غيبس وفجوات المدارات، وارجع إلى رقم السطر لكل قيمة.'],
+    dropLabel:['Drop Gaussian outputs here','اسحب ملفات النتائج هنا'],
+    browse:['Choose files','اختيار الملفات'],lang:['العربية','English'],guide:['How it works','طريقة الاستخدام'],
+    title:['Results','النتائج'],sample:['Synthetic example','مثال افتراضي'],clear:['Clear all','مسح الكل'],example:['Load example','عرض المثال'],
+    csv:['Export CSV','تصدير CSV'],all:['All jobs','كل الحسابات'],review:['Needs review','تحتاج مراجعة'],
+    job:['File / Job','الملف والحساب'],status:['Status','الحالة'],source:['Source line numbers · 1-based','أرقام السطور من بداية الملف'],
+    hint:['Choose a file name for details. A dash means the value was unavailable. Exports follow the current filter.','اختر اسم الملف للتفاصيل. تشير الشرطة إلى قيمة غير متاحة. التصدير يشمل الصفوف المعروضة فقط.'],
+    helpTitle:['Reading your results','قراءة النتائج'],close:['Close','إغلاق'],examples:['Download sample log','تنزيل ملف تجريبي']
+  };
+  for(const [id,pair] of Object.entries(texts)) $(id).textContent=say(...pair);
+  $('instructions').replaceChildren(...[
+    ['Choose UTF-8 output files. Each batch replaces the previous table. The example uses invented numbers.','اختر ملفات نصية بترميز UTF-8. كل دفعة تحل محل الجدول السابق. أرقام المثال افتراضية.'],
+    ['Each detected job uses its last SCF Done record. G is the printed sum of electronic and thermal free energies, in hartree. Check the temperature.','يعتمد كل حساب على آخر سطر SCF Done. القيمة G هي مجموع الطاقة الإلكترونية والتصحيح الحراري لطاقة غيبس بوحدة هارتري. راجع درجة الحرارة.'],
+    ['For each printed spin, gap = (LUMO − HOMO) × 27.211386245981 eV/Eₕ. A missing β channel stays blank. These orbital differences do not measure a bulk band gap.','لكل قناة مغزلية نطرح طاقة HOMO من LUMO ونحوّل الفرق إلى إلكترون فولت. تبقى قناة β فارغة عند غيابها. فرق المدارات لا يقيس فجوة نطاقات مادة صلبة.'],
+    ['Review errors, missing termination and negative frequencies. Normal termination alone cannot establish a minimum. Check the original calculation before using exported results.','راجع الأخطاء ونقص علامات الانتهاء والترددات السالبة. انتهاء الحساب طبيعياً وحده لا يثبت الوصول إلى حد أدنى. راجع الملف الأصلي قبل اعتماد النتائج.']
+  ].map(parts=>element('p',say(...parts))));
+}
+const num=(n,p)=>n==null?'—':n.toFixed(p);
+const filtered=()=>onlyReview?data.filter(r=>r.warnings.length):data;
+function detail(){
+  $('details').hidden=!selection;
+  if(!selection)return;
+  const r=selection;
+  $('selected').textContent=r.file+'  ·  #'+r.job+'   '+(r.method||'');
+  $('selected').dir='auto';
+  $('warnings').textContent=r.warnings.map(w=>say(...warnings[w])).join(' ');
+  $('warnings').hidden=!r.warnings.length;
+  $('facts').replaceChildren();
+  function fact(label,val,ref){
+    if(val==null)return;
+    const block=element('article');
+    block.append(element('small',label),element('strong',val),element('small',say('Line ','سطر ')+ref));
+    $('facts').append(block);
+  }
+  if(r.scf!=null)fact('SCF · Eₕ',r.scf,r.lines.scf);
+  if(r.gibbs!=null)fact('G · Eₕ',r.gibbs,r.lines.gibbs);
+  for(const [key,symbol] of [['alpha','α'],['beta','β']]){
+    if(!r[key])continue;
+    fact(symbol+' HOMO · Eₕ',r[key].homo,r.lines[key+'H']);
+    fact(symbol+' LUMO · Eₕ',r[key].lumo,r.lines[key+'L']);
+  }
+  fact(say('Temperature · K','درجة الحرارة · K'),r.temperature,r.lines.temperature);
+  if(r.negative!=null)fact(say('Negative / modes','سالبة من مجموع الأنماط'),r.negative+' / '+r.frequencies,r.lines.modes+'+');
+  if(r.lines.end)fact(say('Termination','نهاية الحساب'),r.status,r.lines.end);
+}
+function render(){
+  const rows=filtered(), flagged=data.filter(r=>r.warnings.length).length;
+  if(!rows.includes(selection))selection=rows[0]||null;
+  $('sample').hidden=!sample;$('example').hidden=data.length>0;$('clear').hidden=!data.length;
+  $('browse').disabled=$('clear').disabled=$('example').disabled=reading;
+  $('csv').disabled=$('json').disabled=reading||!rows.length;
+  for(const b of ['all','review']){
+    const on=onlyReview===(b==='review');
+    $(b).classList.toggle('on',on);$(b).setAttribute('aria-pressed',String(on));
+  }
+  $('counts').textContent=say(rows.length+' of '+data.length+' jobs  ·  '+flagged+' flagged','المعروض '+rows.length+' من '+data.length+'  ·  للمراجعة '+flagged);
+  $('empty').hidden=rows.length>0;
+  $('empty').textContent=data.length?say('No jobs flagged.','لا توجد تنبيهات.'):say('Choose files or load the example.','اختر الملفات أو اعرض المثال.');
+  const maxGap=data.reduce((mx,r)=>Math.max(mx,r.alpha?.gap||0,r.beta?.gap||0),0)||1;
+  $('rows').replaceChildren();
+  for(const r of rows){
+    const tr=element('tr');tr.classList.toggle('selected',r===selection);
+    const first=element('td'),button=element('button',null,'pick');
+    const filename=element('bdi',r.file);filename.title=r.file;
+    button.append(filename);button.setAttribute('aria-expanded',String(r===selection));button.setAttribute('aria-controls','details');
+    button.onclick=()=>{selection=r;for(const row of $('rows').children){
+      row.classList.toggle('selected',row===tr);row.querySelector('button').setAttribute('aria-expanded',String(row===tr));}
+      detail();$('details').scrollIntoView({block:'nearest'});};
+    first.append(button,element('small','#'+r.job+' · '+(r.method||'—')));tr.append(first);
+    const state=element('td'),failed=r.status==='error';
+    const status=failed?say('Error','خطأ'):r.status==='incomplete'?say('Incomplete','غير مكتمل'):r.warnings.length?say('Review','مراجعة'):say('Normal','انتهاء طبيعي');
+    state.append(element('span',status,'flag '+(failed?'fail':r.warnings.length?'warn':'')));tr.append(state);
+    for(const [key,label] of [['scf','SCF (Eₕ)'],['gibbs','G (Eₕ)'],['alpha','α gap (eV)'],['beta','β gap (eV)']]){
+      const td=element('td',null,'n');td.dataset.label=label;
+      if(key==='scf'||key==='gibbs')td.textContent=num(r[key],7);
+      else if(r[key]){
+        const gap=element('div',num(r[key].gap,4),'gap');
+        const track=element('span',null,'track'),bar=element('i');
+        bar.style.width=Math.max(0,r[key].gap/maxGap*100)+'%';track.append(bar);gap.append(track);td.append(gap);
+      }else td.textContent='—';
+      tr.append(td);
+    }
+    $('rows').append(tr);
+  }
+  detail();
+}
+function replaceBatch(rows,isDemo=false){
+  data=rows;sample=isDemo;onlyReview=false;selection=null;$('notice').textContent='';render();
+}
+function demo(){replaceBatch(synthetic.flatMap(([file,content])=>Daftar.parse(content,'demo-'+file)),true)}
+async function loadFiles(files){
+  if(reading || !files.length)return;
+  reading=true;render();
+  const results=[],errors=[];
+  try{
+    for(const file of files){
+      $('notice').textContent=say('Reading ','جاري قراءة ')+file.name;
+      if(file.size>40*1024*1024){errors.push(file.name+say(' exceeds 40 MiB',' أكبر من 40 MiB'));continue;}
+      if(!/\.(log|out|txt)$/i.test(file.name)){errors.push(file.name+say(' unsupported type',' نوع غير مدعوم'));continue;}
+      try{
+        const parsed=Daftar.parse(await file.text(),file.name);
+        if(!parsed.length)errors.push(file.name+say(' has no Gaussian records',' لا يحتوي على نتائج معروفة'));
+        for(const row of parsed)results.push(row);
+      }catch{errors.push(file.name+say(' could not be read',' تعذرت قراءته'));}
+    }
+  }finally{
+    reading=false;replaceBatch(results);$('notice').textContent=errors.join(' · ');
+  }
+}
+function save(kind){
+  const rows=filtered();
+  if(reading||!rows.length)return;
+  const text=kind==='csv'?'\uFEFF'+Daftar.csv(rows):JSON.stringify(rows,null,2);
+  const url=URL.createObjectURL(new Blob([text],{type:kind==='csv'?'text/csv;charset=utf-8':'application/json'}));
+  const link=element('a');link.href=url;link.download=(sample?'synthetic-':'')+'daftar.'+kind;
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+$('guide').onclick=()=>$('dialog').showModal();
+$('close').onclick=()=>$('dialog').close();
+$('lang').onclick=()=>{ar=!ar;labels();render()};
+$('example').onclick=demo;$('clear').onclick=()=>replaceBatch([]);
+$('all').onclick=()=>{onlyReview=false;render()};$('review').onclick=()=>{onlyReview=true;render()};
+$('csv').onclick=()=>save('csv');$('json').onclick=()=>save('json');
+$('browse').onclick=()=>$('files').click();
+$('files').onchange=()=>{loadFiles([...$('files').files]);$('files').value=''};
+window.addEventListener('dragover',e=>e.preventDefault());
+window.addEventListener('drop',e=>e.preventDefault());
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
+$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');loadFiles([...e.dataTransfer.files])};
+labels();demo();
+</script>
+</body>
+</html>
